@@ -38,6 +38,8 @@ const props = defineProps({
 })
 watch(() => props.visible, (value, prevValue) => {
   if (value) {
+    state.signUpVisible = false
+    state.resetVisible = false
     clearErrors()
     createSessionToken()
     globalStore.shouldExplicitlyHideFooter = true
@@ -50,7 +52,7 @@ watch(() => props.visible, (value, prevValue) => {
 const state = reactive({
   email: '',
   password: '',
-  signUpVisible: true,
+  signUpVisible: false,
   resetVisible: false,
   error: {
     passwordMatch: false,
